@@ -34,6 +34,16 @@ export const t = {
       title: 'Where I\'ve worked',
       jobs: [
         {
+          period: 'Jan 2026 - Present',
+          role: 'Full-Stack Developer (Mid-Level)',
+          company: 'Ninot Media',
+          location: 'Remote',
+          bullets: [
+            'Hands-on full-stack development on products with an international team (Spain, Argentina and Brazil): React/TypeScript on the frontend and Rust, Java or Python with PostgreSQL on the backend, depending on the project.',
+            'Active in code reviews and engineering best practices across projects with different stacks.',
+          ],
+        },
+        {
           period: 'Sep 2025 - Present',
           role: 'Junior Full-Stack Developer',
           company: 'Gaspari Tecnologia',
@@ -237,6 +247,16 @@ export const t = {
       label: 'experiência',
       title: 'Onde trabalhei',
       jobs: [
+        {
+          period: 'Jan 2026 - Atual',
+          role: 'Desenvolvedor Full-Stack (Pleno)',
+          company: 'Ninot Media',
+          location: 'Remoto',
+          bullets: [
+            'Desenvolvimento full-stack hands-on em produtos com time internacional (Espanha, Argentina e Brasil): React/TypeScript no front e Rust, Java ou Python com PostgreSQL no back, conforme o projeto.',
+            'Atuação em code reviews e boas práticas de engenharia em projetos com stacks diferentes.',
+          ],
+        },
         {
           period: 'Set 2025 - Atual',
           role: 'Desenvolvedor Full-Stack Júnior',

@@ -71,6 +71,7 @@ Get-AzConsumptionUsageDetail \`
   Select-Object -First 10`
 
 const jobTags = [
+  ['React', 'TypeScript', 'Rust', 'Java', 'Python', 'PostgreSQL'],
   ['Rust', 'Java', 'Python', 'Azure', 'React', 'AWS'],
   ['Java', 'React', 'TypeScript', 'SQL', 'Git', 'Agile'],
   ['Filming', 'Video Editing', 'Live Streaming'],
@@ -93,7 +94,7 @@ export default function Experience() {
 
         <div className="timeline">
           {tx.jobs.map((job, i) => (
-            <div key={i} className={`timeline__item ${i < 2 ? 'current' : ''} reveal reveal--left d${i + 2}`}>
+            <div key={i} className={`timeline__item ${/Present|Atual/.test(job.period) ? 'current' : ''} reveal reveal--left d${i + 2}`}>
               <div className="timeline__dot" />
               <div className="timeline__card">
                 <div className="exp-header">

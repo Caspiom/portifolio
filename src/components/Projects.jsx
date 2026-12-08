@@ -9,34 +9,40 @@ const PURPLE = [137, 87, 229]
 const TEAL   = [62, 204, 193]
 
 // Order here must match the order of `projects.items` in the translations file:
-// the two are zipped by index.
+// the two are zipped by index. `group` drives the labelled domain section each
+// card renders under (see GROUP_ORDER / GROUP_LAYOUT below).
 const projectMeta = [
   // Client code, so there's no public repo — the card shows a production badge instead.
-  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Axum', 'Power BI', 'Entra ID', 'REST API'], repo: null, badge: 'prodBadge', featured: true },
+  { group: 'fullstack', lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Axum', 'Power BI', 'Entra ID', 'REST API'], repo: null, badge: 'prodBadge' },
   // AI engineering pillars — public, evaluation-driven work.
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'BM25 + Dense', 'Citations', 'Evals'], repo: 'https://github.com/Caspiom/rag-citacoes-eval', featured: true },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI Agents', 'MCP', 'Cost cap', 'Tracing'], repo: 'https://github.com/Caspiom/agente-mcp-tooluse', featured: true },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'Multi-tenant', 'ACL', 'pgvector'], repo: 'https://github.com/Caspiom/rag-multitenant-acl', featured: true },
+  { group: 'ai', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'BM25 + Dense', 'Citations', 'Evals'], repo: 'https://github.com/Caspiom/rag-citacoes-eval' },
+  { group: 'ai', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI Agents', 'MCP', 'Cost cap', 'Tracing'], repo: 'https://github.com/Caspiom/agente-mcp-tooluse' },
+  { group: 'ai', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'Multi-tenant', 'ACL', 'pgvector'], repo: 'https://github.com/Caspiom/rag-multitenant-acl' },
   // Live product with a public source repo.
-  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Tauri', 'Kotlin', 'SQLite', 'Sync'], live: 'https://bookferry.gaspari.dev', repo: 'https://github.com/Caspiom/bookferry', badge: 'liveBadge', featured: true },
+  { group: 'fullstack', lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Tauri', 'Kotlin', 'SQLite', 'Sync'], live: 'https://bookferry.gaspari.dev', repo: 'https://github.com/Caspiom/bookferry', badge: 'liveBadge' },
   // Not deployed yet and the frontend repo is still private, so the card links
   // to the backend repo. The badge states where it actually stands.
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'FastAPI', 'Next.js', 'Playwright', 'Docker'], repo: 'https://github.com/Caspiom/Deals-Bot', badge: 'wipBadge', featured: true },
+  { group: 'fullstack', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'FastAPI', 'Next.js', 'Playwright', 'Docker'], repo: 'https://github.com/Caspiom/Deals-Bot', badge: 'wipBadge' },
   // Client front-end work (React), live in production.
-  { lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Tailwind', 'Front-end'], live: 'https://www.oticaspaguemenos.com.br/', repo: 'https://github.com/Caspiom/OticaPagueMenos', badge: 'liveBadge', featured: true },
-  { lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Front-end'], live: 'https://designartesgraficas.com.br/', repo: 'https://github.com/Caspiom/GraficaDesignArtes', badge: 'liveBadge', featured: true },
-  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'React', 'Hackathon'], repo: 'https://github.com/Caspiom/HACKATHON-TJBA-2025' },
-  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'Microservices'], repo: 'https://github.com/Caspiom/eurekaServerMicrosServices' },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Machine Learning', 'Math'], repo: 'https://github.com/Caspiom/Neural_Network_From_Scratch' },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI', 'Pathfinding'], repo: 'https://github.com/Caspiom/PacmanIA' },
-  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'CLI', 'Systems'],           repo: 'https://github.com/Caspiom/TodoList' },
+  { group: 'frontend', lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Tailwind', 'Front-end'], live: 'https://www.oticaspaguemenos.com.br/', repo: 'https://github.com/Caspiom/OticaPagueMenos', badge: 'liveBadge' },
+  { group: 'frontend', lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Front-end'], live: 'https://designartesgraficas.com.br/', repo: 'https://github.com/Caspiom/GraficaDesignArtes', badge: 'liveBadge' },
+  { group: 'systems', lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'React', 'Hackathon'], repo: 'https://github.com/Caspiom/HACKATHON-TJBA-2025' },
+  { group: 'systems', lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'Microservices'], repo: 'https://github.com/Caspiom/eurekaServerMicrosServices' },
+  { group: 'systems', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Machine Learning', 'Math'], repo: 'https://github.com/Caspiom/Neural_Network_From_Scratch' },
+  { group: 'systems', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI', 'Pathfinding'], repo: 'https://github.com/Caspiom/PacmanIA' },
+  { group: 'systems', lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'CLI', 'Systems'],           repo: 'https://github.com/Caspiom/TodoList' },
   // GitHub reports this repo as HTML because of the packaged build folders; the
   // actual source is main.py.
-  { lang: 'Python', langColor: '#3572A5', tags: ['Google Workspace', 'Admin', 'CLI'], repo: 'https://github.com/Caspiom/Filtro-de-Usu-rios-do-Google-Workspace' },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Discord', 'AI'],          repo: 'https://github.com/Caspiom/DiscordBotAi' },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Data', 'Automation'],     repo: 'https://github.com/Caspiom/PDF_TO_CSV' },
-  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Game Dev'],                 repo: 'https://github.com/Caspiom/flappyfox' },
+  { group: 'systems', lang: 'Python', langColor: '#3572A5', tags: ['Google Workspace', 'Admin', 'CLI'], repo: 'https://github.com/Caspiom/Filtro-de-Usu-rios-do-Google-Workspace' },
+  { group: 'systems', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Discord', 'AI'],          repo: 'https://github.com/Caspiom/DiscordBotAi' },
+  { group: 'systems', lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Data', 'Automation'],     repo: 'https://github.com/Caspiom/PDF_TO_CSV' },
+  { group: 'systems', lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Game Dev'],                 repo: 'https://github.com/Caspiom/flappyfox' },
 ]
+
+// Section order and per-group layout. 'feature' groups use the roomy two-column
+// frame; 'grid' uses the compact three-column one. Labels live in translations.
+const GROUP_ORDER = ['ai', 'fullstack', 'frontend', 'systems']
+const GROUP_LAYOUT = { ai: 'feature', fullstack: 'feature', frontend: 'feature', systems: 'grid' }
 
 const RUST_CODE = `struct Alien {
     x: f32,
@@ -154,10 +160,8 @@ export default function Projects() {
   const { lang } = useLang()
   const tx = t[lang].projects
 
-  const featured = tx.items.filter((_, i) => projectMeta[i]?.featured)
-  const featuredMeta = projectMeta.filter(m => m.featured)
-  const rest = tx.items.filter((_, i) => !projectMeta[i]?.featured)
-  const restMeta = projectMeta.filter(m => !m.featured)
+  // Each card keeps a stable, continuous number across the whole section.
+  let n = 0
 
   return (
     <section id="projects" className="section projects">
@@ -168,35 +172,39 @@ export default function Projects() {
       <div className="container">
         <SectionHead id="projects" label={tx.label} title={tx.title} />
 
-        <div className="projects__featured">
-          {featured.map((item, i) => (
-            <ProjectCard
-              key={i}
-              index={String(i + 1).padStart(2, '0')}
-              item={item}
-              meta={featuredMeta[i]}
-              badgeLabel={featuredMeta[i].badge ? tx[featuredMeta[i].badge] : undefined}
-              featured
-              delay={`d${Math.min(i + 2, 7)}`}
-            />
-          ))}
-        </div>
+        {GROUP_ORDER.map(key => {
+          const entries = projectMeta
+            .map((meta, i) => ({ meta, i }))
+            .filter(x => x.meta.group === key)
+          if (!entries.length) return null
 
-        <div className="projects__other-head reveal d1">
-          <h3 className="projects__other-title">{tx.otherTitle}</h3>
-          <span className="rule rule--dim" />
-        </div>
-        <div className="projects__grid">
-          {rest.map((item, i) => (
-            <ProjectCard
-              key={i}
-              index={String(featured.length + i + 1).padStart(2, '0')}
-              item={item}
-              meta={restMeta[i]}
-              delay={`d${Math.min(i + 2, 7)}`}
-            />
-          ))}
-        </div>
+          const isFeature = GROUP_LAYOUT[key] === 'feature'
+
+          return (
+            <div className="projects__group" key={key}>
+              <div className="projects__other-head reveal d1">
+                <h3 className="projects__other-title">{tx.groups[key]}</h3>
+                <span className="rule rule--dim" />
+              </div>
+              <div className={isFeature ? 'projects__featured' : 'projects__grid'}>
+                {entries.map(({ meta, i }, j) => {
+                  n += 1
+                  return (
+                    <ProjectCard
+                      key={i}
+                      index={String(n).padStart(2, '0')}
+                      item={tx.items[i]}
+                      meta={meta}
+                      badgeLabel={meta.badge ? tx[meta.badge] : undefined}
+                      featured={isFeature}
+                      delay={`d${Math.min(j + 2, 7)}`}
+                    />
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
 
         <div className="projects__github-cta reveal d2">
           <a href="https://github.com/Caspiom" target="_blank" rel="noopener noreferrer" className="btn-ghost">

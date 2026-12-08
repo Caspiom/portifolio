@@ -8,7 +8,7 @@ export const t = {
       greeting: '// Salvador, BA',
       roleBig: 'Software Engineer',
       student: 'Full-Stack · graduating in Software Engineering, Dec 2026',
-      bio: 'I build and maintain full-stack applications and APIs in production, with a focus on systems integration, reliability and backend work. I work with <strong>Java, Python and Rust</strong>, across <strong>AWS and Azure</strong>, and I bring the same engineering rigor to AI — <strong>RAG, agents and evaluation</strong>. Graduating in Software Engineering at <strong>UCSAL</strong>.',
+      bio: 'I build and maintain full-stack applications and APIs in production, with a focus on systems integration, reliability and backend work. I work with <strong>Java, Python and Rust</strong>, across <strong>AWS and Azure</strong>, and I bring the same engineering rigor to AI: <strong>RAG, agents and evaluation</strong>. Graduating in Software Engineering at <strong>UCSAL</strong>.',
       viewProjects: 'See my work',
       getInTouch: 'Get in touch',
       scroll: 'scroll',
@@ -21,7 +21,7 @@ export const t = {
       title: 'A bit about me',
       p1: 'I\'m graduating in software engineering at UCSAL in Salvador, and I\'ve been writing code seriously for a few years now. I got into it through audio/video production, editing and live streaming mostly, and somewhere along the way I got hooked on the software side.',
       p2: 'Right now I\'m working at <strong>Gaspari Tecnologia</strong>, managing cloud infrastructure on AWS and Azure, writing Python scripts to automate the boring parts, and building full-stack apps with Rust, Java, and React. At <strong>UCSAL\'s software factory</strong> I worked on real projects end-to-end using Java and React.',
-      p3: 'What I enjoy most is integration: wiring together systems that were never meant to talk to each other, and making that run reliably. I reach for Rust when the problem calls for performance and memory safety, and Python for everything else. Lately I\'ve been applying the same rigor to AI — RAG, agents and tool-use — backed by evaluation and tests rather than guesswork.',
+      p3: 'What I enjoy most is integration: wiring together systems that were never meant to talk to each other, and making that run reliably. I reach for Rust when the problem calls for performance and memory safety, and Python for everything else. Lately I\'ve been applying the same rigor to AI: RAG, agents and tool-use, backed by evaluation and tests rather than guesswork.',
       stats: {
         experience: 'Years in Development',
         repos: 'GitHub Repositories',
@@ -34,7 +34,7 @@ export const t = {
       title: 'Where I\'ve worked',
       jobs: [
         {
-          period: 'Sep 2025 — Present',
+          period: 'Sep 2025 - Present',
           role: 'Junior Full-Stack Developer',
           company: 'Gaspari Tecnologia',
           location: 'Salvador, BA',
@@ -48,7 +48,7 @@ export const t = {
           ],
         },
         {
-          period: 'Oct 2024 — Present',
+          period: 'Oct 2024 - Present',
           role: 'Software Engineer',
           company: 'Fábrica de Software Acadêmica UCSAL',
           location: 'Salvador, BA',
@@ -60,7 +60,7 @@ export const t = {
           ],
         },
         {
-          period: 'Jan 2020 — Oct 2024',
+          period: 'Jan 2020 - Oct 2024',
           role: 'Freelance Audio/Video Technician',
           company: 'M2 AudioVisual',
           location: 'Salvador, BA',
@@ -73,7 +73,7 @@ export const t = {
       edu: {
         degree: 'B.Sc. Software Engineering',
         school: 'Universidade Católica do Salvador (UCSAL)',
-        period: 'Jan 2023 — Dec 2026',
+        period: 'Jan 2023 - Dec 2026',
       },
     },
     skills: {
@@ -97,6 +97,12 @@ export const t = {
       prodBadge: 'Production · Real client',
       wipBadge: 'In development',
       liveBadge: 'Live',
+      groups: {
+        ai: 'AI / LLM Engineering',
+        fullstack: 'Full-stack & Production',
+        frontend: 'Front-end',
+        systems: 'Systems & experiments',
+      },
       items: [
         {
           name: 'Power BI Embedded Reports (Rust API)',
@@ -104,7 +110,7 @@ export const t = {
         },
         {
           name: 'Hybrid RAG with Citations & Eval',
-          description: 'A hybrid retrieval system (BM25 + dense via RRF) that answers extractively and verifies every citation, paired with a from-scratch evaluation suite. Built to be measured, not just demoed — results, including the negative ones, are documented honestly.',
+          description: 'A hybrid retrieval system (BM25 + dense via RRF) that answers extractively and verifies every citation, paired with a from-scratch evaluation suite. Built to be measured, not just demoed. Results, including the negative ones, are documented honestly.',
         },
         {
           name: 'AI Agent with Tool-Use (MCP)',
@@ -206,7 +212,7 @@ export const t = {
       greeting: '// Salvador, BA',
       roleBig: 'Engenheiro de Software',
       student: 'Full-Stack · formando em Engenharia de Software (dez/2026)',
-      bio: 'Construo e mantenho aplicações full-stack e APIs em produção, com foco em integração de sistemas, confiabilidade e backend. Trabalho com <strong>Java, Python e Rust</strong>, em ambientes <strong>AWS e Azure</strong>, e levo o mesmo rigor de engenharia para IA — <strong>RAG, agentes e avaliação (evals)</strong>. Formando em Engenharia de Software na <strong>UCSAL</strong>.',
+      bio: 'Construo e mantenho aplicações full-stack e APIs em produção, com foco em integração de sistemas, confiabilidade e backend. Trabalho com <strong>Java, Python e Rust</strong>, em ambientes <strong>AWS e Azure</strong>, e levo o mesmo rigor de engenharia para IA: <strong>RAG, agentes e avaliação (evals)</strong>. Formando em Engenharia de Software na <strong>UCSAL</strong>.',
       viewProjects: 'Ver meus projetos',
       getInTouch: 'Entrar em contato',
       scroll: 'rolar',
@@ -219,7 +225,7 @@ export const t = {
       title: 'Um pouco sobre mim',
       p1: 'Sou formando em engenharia de software na UCSAL, em Salvador, e escrevo código de forma séria há alguns anos. Comecei pela produção audiovisual, mais edição e transmissão ao vivo, e em algum momento fui fisgado pelo lado do software.',
       p2: 'Hoje trabalho na <strong>Gaspari Tecnologia</strong>, gerenciando infraestrutura em nuvem na AWS e Azure, escrevendo scripts Python para automatizar tarefas operacionais e desenvolvendo aplicações full-stack com Rust, Java e React. Na <strong>fábrica de software da UCSAL</strong> trabalhei em projetos reais do início ao fim com Java e React.',
-      p3: 'O que mais gosto é de integração: conectar sistemas que não foram feitos para conversar e fazer isso rodar de forma confiável. Uso Rust quando o problema pede desempenho e segurança de memória, e Python para todo o resto. Ultimamente venho levando esse mesmo rigor para a IA — RAG, agentes e tool-use — sempre com avaliação (evals) e testes, não no chute.',
+      p3: 'O que mais gosto é de integração: conectar sistemas que não foram feitos para conversar e fazer isso rodar de forma confiável. Uso Rust quando o problema pede desempenho e segurança de memória, e Python para todo o resto. Ultimamente venho levando esse mesmo rigor para a IA: RAG, agentes e tool-use, sempre com avaliação (evals) e testes, não no chute.',
       stats: {
         experience: 'Anos em Desenvolvimento',
         repos: 'Repositórios no GitHub',
@@ -232,7 +238,7 @@ export const t = {
       title: 'Onde trabalhei',
       jobs: [
         {
-          period: 'Set 2025 — Atual',
+          period: 'Set 2025 - Atual',
           role: 'Desenvolvedor Full-Stack Júnior',
           company: 'Gaspari Tecnologia',
           location: 'Salvador, BA',
@@ -246,7 +252,7 @@ export const t = {
           ],
         },
         {
-          period: 'Out 2024 — Atual',
+          period: 'Out 2024 - Atual',
           role: 'Engenheiro de Software',
           company: 'Fábrica de Software Acadêmica UCSAL',
           location: 'Salvador, BA',
@@ -258,7 +264,7 @@ export const t = {
           ],
         },
         {
-          period: 'Jan 2020 — Out 2024',
+          period: 'Jan 2020 - Out 2024',
           role: 'Freelancer, Técnico em Áudio e Vídeo',
           company: 'M2 AudioVisual',
           location: 'Salvador, BA',
@@ -271,7 +277,7 @@ export const t = {
       edu: {
         degree: 'Bacharelado em Engenharia de Software',
         school: 'Universidade Católica do Salvador (UCSAL)',
-        period: 'Jan 2023 — Dez 2026',
+        period: 'Jan 2023 - Dez 2026',
       },
     },
     skills: {
@@ -295,6 +301,12 @@ export const t = {
       prodBadge: 'Produção · Cliente real',
       wipBadge: 'Em desenvolvimento',
       liveBadge: 'Ao vivo',
+      groups: {
+        ai: 'Engenharia de IA / LLM',
+        fullstack: 'Full-stack & Produção',
+        frontend: 'Front-end',
+        systems: 'Sistemas & experimentos',
+      },
       items: [
         {
           name: 'Relatórios Power BI Embedded (API em Rust)',
@@ -302,7 +314,7 @@ export const t = {
         },
         {
           name: 'RAG Híbrido com Citações e Avaliação',
-          description: 'Sistema de recuperação híbrido (BM25 + denso via RRF) que responde de forma extrativa e verifica cada citação, acompanhado de uma suíte de avaliação feita do zero. Construído para ser medido, não só demonstrado — os resultados, inclusive os negativos, estão documentados com honestidade.',
+          description: 'Sistema de recuperação híbrido (BM25 + denso via RRF) que responde de forma extrativa e verifica cada citação, acompanhado de uma suíte de avaliação feita do zero. Construído para ser medido, não só demonstrado. Os resultados, inclusive os negativos, estão documentados com honestidade.',
         },
         {
           name: 'Agente de IA com Tool-Use (MCP)',

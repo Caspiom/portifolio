@@ -1,2 +1,9 @@
 # Temporary SSR bundle used by scripts/prerender.js (deleted after each build)
 .prerender/
+
+# deps e build (Vercel gera; não versionar)
+node_modules/
+dist/
+.vercel/
+*.local
+.DS_Store

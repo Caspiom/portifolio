@@ -6,9 +6,9 @@ export const t = {
     },
     hero: {
       greeting: '// Salvador, BA',
-      roleBig: 'Full-Stack Developer',
-      student: 'Software Engineering Student',
-      bio: 'I build full-stack applications and REST APIs, focused on systems integration and backend work. I work with <strong>Java, Python and Rust</strong>, across <strong>AWS and Azure</strong>. Currently studying at <strong>UCSAL</strong> and always shipping something new.',
+      roleBig: 'Software Engineer',
+      student: 'Full-Stack · graduating in Software Engineering, Dec 2026',
+      bio: 'I build and maintain full-stack applications and APIs in production, with a focus on systems integration, reliability and backend work. I work with <strong>Java, Python and Rust</strong>, across <strong>AWS and Azure</strong>, and I bring the same engineering rigor to AI — <strong>RAG, agents and evaluation</strong>. Graduating in Software Engineering at <strong>UCSAL</strong>.',
       viewProjects: 'See my work',
       getInTouch: 'Get in touch',
       scroll: 'scroll',
@@ -19,9 +19,9 @@ export const t = {
     about: {
       label: 'about',
       title: 'A bit about me',
-      p1: 'I\'m a software engineering student at UCSAL in Salvador and I\'ve been writing code seriously for a few years now. I got into it through audio/video production, editing and live streaming mostly, and somewhere along the way I got hooked on the software side.',
+      p1: 'I\'m graduating in software engineering at UCSAL in Salvador, and I\'ve been writing code seriously for a few years now. I got into it through audio/video production, editing and live streaming mostly, and somewhere along the way I got hooked on the software side.',
       p2: 'Right now I\'m working at <strong>Gaspari Tecnologia</strong>, managing cloud infrastructure on AWS and Azure, writing Python scripts to automate the boring parts, and building full-stack apps with Rust, Java, and React. At <strong>UCSAL\'s software factory</strong> I worked on real projects end-to-end using Java and React.',
-      p3: 'What I enjoy most is integration: wiring together systems that were never meant to talk to each other, and making that run reliably. I reach for Rust when the problem calls for performance and memory safety, and Python for everything else.',
+      p3: 'What I enjoy most is integration: wiring together systems that were never meant to talk to each other, and making that run reliably. I reach for Rust when the problem calls for performance and memory safety, and Python for everything else. Lately I\'ve been applying the same rigor to AI — RAG, agents and tool-use — backed by evaluation and tests rather than guesswork.',
       stats: {
         experience: 'Years in Development',
         repos: 'GitHub Repositories',
@@ -83,6 +83,7 @@ export const t = {
         { category: 'Languages', icon: '{ }' },
         { category: 'Cloud & Infrastructure', icon: '☁' },
         { category: 'Tools & Platforms', icon: '⚙' },
+        { category: 'AI / LLM Engineering', icon: '✦' },
         { category: 'Practices', icon: '◈' },
       ],
       langNative: 'Native',
@@ -92,17 +93,42 @@ export const t = {
       label: 'projects',
       title: 'Things I\'ve built',
       otherTitle: 'other stuff',
-      githubCta: 'All 40 repos on GitHub →',
+      githubCta: 'All my repos on GitHub →',
       prodBadge: 'Production · Real client',
       wipBadge: 'In development',
+      liveBadge: 'Live',
       items: [
         {
           name: 'Power BI Embedded Reports (Rust API)',
           description: 'A Rust (Axum) API that integrates Power BI Embedded using app-owns-data, authenticating through an Entra ID app registration to deliver reports to end users right inside the application. In production, serving a real client.',
         },
         {
+          name: 'Hybrid RAG with Citations & Eval',
+          description: 'A hybrid retrieval system (BM25 + dense via RRF) that answers extractively and verifies every citation, paired with a from-scratch evaluation suite. Built to be measured, not just demoed — results, including the negative ones, are documented honestly.',
+        },
+        {
+          name: 'AI Agent with Tool-Use (MCP)',
+          description: 'A ReAct agent with tool-use over the Model Context Protocol: transient-only retries, a hard cost cap and JSONL tracing. The policy is enforced by rules, and interop is proven against the official MCP SDK.',
+        },
+        {
+          name: 'Multi-tenant RAG with ACL Security',
+          description: 'Retrieval-augmented generation with security trimming by ACL applied before ranking (default-deny), a pgvector retriever enforcing both WHERE filters and row-level security, and an isolation eval written against a hand-made oracle.',
+        },
+        {
+          name: 'Bookferry',
+          description: 'A local-first book and comic reader with real-time sync between PC and Android. Rust + Tauri core, Kotlin on Android, SQLite for storage, and self-hostable. Live demo and docs online.',
+        },
+        {
           name: 'AchadinhosBr',
           description: 'Full-stack deals aggregator. The Python backend scrapes 12 stores with Playwright, classifies and de-duplicates the results, rewrites them as affiliate links and publishes to Telegram, Discord and X on a schedule. A FastAPI service serves the same catalogue to the Next.js site, with search, filters and pagination, all orchestrated with Docker Compose.',
+        },
+        {
+          name: 'Ótica Pague Menos',
+          description: 'Storefront for an optical retailer, built with React, Vite and Tailwind: a responsive catalogue, product pages and a clean, fast interface.',
+        },
+        {
+          name: 'Gráfica Design Artes',
+          description: 'Website for a print and design studio, built with React and Vite: product showcase and lead capture, focused on performance and clarity.',
         },
         {
           name: 'HACKATHON-TJBA-2025',
@@ -178,9 +204,9 @@ export const t = {
     },
     hero: {
       greeting: '// Salvador, BA',
-      roleBig: 'Desenvolvedor Full-Stack',
-      student: 'Estudante de Engenharia de Software',
-      bio: 'Construo aplicações full-stack e APIs REST, com foco em integração de sistemas e backend. Trabalho com <strong>Java, Python e Rust</strong>, em ambientes <strong>AWS e Azure</strong>. Atualmente estudando na <strong>UCSAL</strong> e sempre entregando algo novo.',
+      roleBig: 'Engenheiro de Software',
+      student: 'Full-Stack · formando em Engenharia de Software (dez/2026)',
+      bio: 'Construo e mantenho aplicações full-stack e APIs em produção, com foco em integração de sistemas, confiabilidade e backend. Trabalho com <strong>Java, Python e Rust</strong>, em ambientes <strong>AWS e Azure</strong>, e levo o mesmo rigor de engenharia para IA — <strong>RAG, agentes e avaliação (evals)</strong>. Formando em Engenharia de Software na <strong>UCSAL</strong>.',
       viewProjects: 'Ver meus projetos',
       getInTouch: 'Entrar em contato',
       scroll: 'rolar',
@@ -191,9 +217,9 @@ export const t = {
     about: {
       label: 'sobre',
       title: 'Um pouco sobre mim',
-      p1: 'Sou estudante de engenharia de software na UCSAL, em Salvador, e escrevo código de forma séria há alguns anos. Comecei pela produção audiovisual, mais edição e transmissão ao vivo, e em algum momento fui fisgado pelo lado do software.',
+      p1: 'Sou formando em engenharia de software na UCSAL, em Salvador, e escrevo código de forma séria há alguns anos. Comecei pela produção audiovisual, mais edição e transmissão ao vivo, e em algum momento fui fisgado pelo lado do software.',
       p2: 'Hoje trabalho na <strong>Gaspari Tecnologia</strong>, gerenciando infraestrutura em nuvem na AWS e Azure, escrevendo scripts Python para automatizar tarefas operacionais e desenvolvendo aplicações full-stack com Rust, Java e React. Na <strong>fábrica de software da UCSAL</strong> trabalhei em projetos reais do início ao fim com Java e React.',
-      p3: 'O que mais gosto é de integração: conectar sistemas que não foram feitos para conversar e fazer isso rodar de forma confiável. Uso Rust quando o problema pede desempenho e segurança de memória, e Python para todo o resto.',
+      p3: 'O que mais gosto é de integração: conectar sistemas que não foram feitos para conversar e fazer isso rodar de forma confiável. Uso Rust quando o problema pede desempenho e segurança de memória, e Python para todo o resto. Ultimamente venho levando esse mesmo rigor para a IA — RAG, agentes e tool-use — sempre com avaliação (evals) e testes, não no chute.',
       stats: {
         experience: 'Anos em Desenvolvimento',
         repos: 'Repositórios no GitHub',
@@ -255,6 +281,7 @@ export const t = {
         { category: 'Linguagens', icon: '{ }' },
         { category: 'Cloud & Infraestrutura', icon: '☁' },
         { category: 'Ferramentas & Plataformas', icon: '⚙' },
+        { category: 'Engenharia de IA / LLM', icon: '✦' },
         { category: 'Práticas', icon: '◈' },
       ],
       langNative: 'Nativo',
@@ -264,17 +291,42 @@ export const t = {
       label: 'projetos',
       title: 'O que construí',
       otherTitle: 'outras coisas',
-      githubCta: 'Todos os 40 repos no GitHub →',
+      githubCta: 'Todos os repositórios no GitHub →',
       prodBadge: 'Produção · Cliente real',
       wipBadge: 'Em desenvolvimento',
+      liveBadge: 'Ao vivo',
       items: [
         {
           name: 'Relatórios Power BI Embedded (API em Rust)',
           description: 'API em Rust (Axum) que integra o Power BI Embedded no modelo app-owns-data, com autenticação via registro de app no Entra ID, entregando relatórios a usuários finais direto na aplicação. Em produção, atendendo cliente real.',
         },
         {
+          name: 'RAG Híbrido com Citações e Avaliação',
+          description: 'Sistema de recuperação híbrido (BM25 + denso via RRF) que responde de forma extrativa e verifica cada citação, acompanhado de uma suíte de avaliação feita do zero. Construído para ser medido, não só demonstrado — os resultados, inclusive os negativos, estão documentados com honestidade.',
+        },
+        {
+          name: 'Agente de IA com Tool-Use (MCP)',
+          description: 'Agente ReAct com tool-use via Model Context Protocol: retry só em falhas transitórias, teto de custo duro e tracing em JSONL. A política é aplicada por regras, e a interoperabilidade é comprovada contra o SDK oficial do MCP.',
+        },
+        {
+          name: 'RAG Multi-tenant com Segurança por ACL',
+          description: 'Geração aumentada por recuperação com security trimming por ACL aplicado antes do ranking (default-deny), retriever em pgvector com filtro WHERE + row-level security, e um eval de isolamento escrito contra um gabarito feito à mão.',
+        },
+        {
+          name: 'Bookferry',
+          description: 'Leitor de livros e quadrinhos local-first com sincronização em tempo real entre PC e Android. Núcleo em Rust + Tauri, Kotlin no Android, SQLite para armazenamento e self-hostable. Demo e documentação no ar.',
+        },
+        {
           name: 'AchadinhosBr',
           description: 'Agregador de promoções full-stack. O backend em Python raspa 12 lojas com Playwright, classifica, remove duplicatas, converte em links de afiliado e publica no Telegram, Discord e X em intervalos agendados. Uma API FastAPI serve o mesmo catálogo para o site em Next.js, com busca, filtros e paginação, tudo orquestrado com Docker Compose.',
+        },
+        {
+          name: 'Ótica Pague Menos',
+          description: 'Vitrine online para uma ótica, feita com React, Vite e Tailwind: catálogo responsivo, páginas de produto e uma interface limpa e rápida.',
+        },
+        {
+          name: 'Gráfica Design Artes',
+          description: 'Site para uma gráfica e estúdio de design, feito com React e Vite: vitrine de produtos e captação de contato, com foco em performance e clareza.',
         },
         {
           name: 'HACKATHON-TJBA-2025',

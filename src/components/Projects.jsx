@@ -13,14 +13,23 @@ const TEAL   = [62, 204, 193]
 const projectMeta = [
   // Client code, so there's no public repo — the card shows a production badge instead.
   { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Axum', 'Power BI', 'Entra ID', 'REST API'], repo: null, badge: 'prodBadge', featured: true },
+  // AI engineering pillars — public, evaluation-driven work.
+  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'BM25 + Dense', 'Citations', 'Evals'], repo: 'https://github.com/Caspiom/rag-citacoes-eval', featured: true },
+  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI Agents', 'MCP', 'Cost cap', 'Tracing'], repo: 'https://github.com/Caspiom/agente-mcp-tooluse', featured: true },
+  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'RAG', 'Multi-tenant', 'ACL', 'pgvector'], repo: 'https://github.com/Caspiom/rag-multitenant-acl', featured: true },
+  // Live product with a public source repo.
+  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'Tauri', 'Kotlin', 'SQLite', 'Sync'], live: 'https://bookferry.gaspari.dev', repo: 'https://github.com/Caspiom/bookferry', badge: 'liveBadge', featured: true },
   // Not deployed yet and the frontend repo is still private, so the card links
   // to the backend repo. The badge states where it actually stands.
   { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'FastAPI', 'Next.js', 'Playwright', 'Docker'], repo: 'https://github.com/Caspiom/Deals-Bot', badge: 'wipBadge', featured: true },
-  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'React', 'Hackathon'], repo: 'https://github.com/Caspiom/HACKATHON-TJBA-2025', featured: true },
-  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'Microservices'], repo: 'https://github.com/Caspiom/eurekaServerMicrosServices', featured: true },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Machine Learning', 'Math'], repo: 'https://github.com/Caspiom/Neural_Network_From_Scratch', featured: true },
-  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI', 'Pathfinding'], repo: 'https://github.com/Caspiom/PacmanIA', featured: true },
-  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'CLI', 'Systems'],           repo: 'https://github.com/Caspiom/TodoList', featured: true },
+  // Client front-end work (React), live in production.
+  { lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Tailwind', 'Front-end'], live: 'https://www.oticaspaguemenos.com.br/', repo: 'https://github.com/Caspiom/OticaPagueMenos', badge: 'liveBadge', featured: true },
+  { lang: 'JavaScript', langColor: '#f1e05a', tags: ['React', 'Vite', 'Front-end'], live: 'https://designartesgraficas.com.br/', repo: 'https://github.com/Caspiom/GraficaDesignArtes', badge: 'liveBadge', featured: true },
+  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'React', 'Hackathon'], repo: 'https://github.com/Caspiom/HACKATHON-TJBA-2025' },
+  { lang: 'Java',   langColor: '#b07219', tags: ['Java', 'Spring Boot', 'Microservices'], repo: 'https://github.com/Caspiom/eurekaServerMicrosServices' },
+  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'Machine Learning', 'Math'], repo: 'https://github.com/Caspiom/Neural_Network_From_Scratch' },
+  { lang: 'Python', langColor: '#3572A5', tags: ['Python', 'AI', 'Pathfinding'], repo: 'https://github.com/Caspiom/PacmanIA' },
+  { lang: 'Rust',   langColor: '#dea584', tags: ['Rust', 'CLI', 'Systems'],           repo: 'https://github.com/Caspiom/TodoList' },
   // GitHub reports this repo as HTML because of the packaged build folders; the
   // actual source is main.py.
   { lang: 'Python', langColor: '#3572A5', tags: ['Google Workspace', 'Admin', 'CLI'], repo: 'https://github.com/Caspiom/Filtro-de-Usu-rios-do-Google-Workspace' },
@@ -272,15 +281,16 @@ function ProjectCard({ index, item, meta, badgeLabel, featured, delay = '' }) {
 
   // Cards without a public repo (client code) render as a plain container so
   // there's no dead link to click.
-  const Tag = meta.repo ? 'a' : 'div'
-  const linkProps = meta.repo
-    ? { href: meta.repo, target: '_blank', rel: 'noopener noreferrer' }
+  const href = meta.live || meta.repo
+  const Tag = href ? 'a' : 'div'
+  const linkProps = href
+    ? { href, target: '_blank', rel: 'noopener noreferrer' }
     : {}
 
   return (
     <Tag
       {...linkProps}
-      className={`project-card tick ${featured ? 'project-card--featured' : ''} ${meta.repo ? '' : 'project-card--static'} reveal reveal--scale ${delay}`}
+      className={`project-card tick ${featured ? 'project-card--featured' : ''} ${href ? '' : 'project-card--static'} reveal reveal--scale ${delay}`}
       onMouseEnter={startMatrix}
       onMouseLeave={stopMatrix}
     >
@@ -307,7 +317,7 @@ function ProjectCard({ index, item, meta, badgeLabel, featured, delay = '' }) {
             {badgeLabel}
           </span>
         )}
-        {meta.repo && <span className="project-card__arrow" aria-hidden="true">↗</span>}
+        {href && <span className="project-card__arrow" aria-hidden="true">↗</span>}
       </div>
       <h3 className="project-card__name">{item.name}</h3>
       <p className="project-card__desc">{item.description}</p>

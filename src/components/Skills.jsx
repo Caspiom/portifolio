@@ -45,6 +45,7 @@ const skillData = [
   ['Java', 'Python', 'Rust', 'TypeScript', 'SQL', 'JavaScript', 'C#', 'HTML/CSS', 'PowerShell'],
   ['AWS', 'Microsoft Azure', 'Google Cloud Platform', 'Docker', 'Docker Compose', 'CI/CD'],
   ['React', 'Spring Boot', 'FastAPI', 'Axum', 'PostgreSQL', 'Git', 'Linux', 'Vue.js', 'Google Workspace Admin', 'Microsoft 365 Admin'],
+  ['RAG', 'LLM Evals', 'MCP / Tool-Use', 'AI Agents', 'Prompt Engineering', 'LoRA Fine-tuning', 'Pydantic', 'OpenTelemetry'],
   ['Agile / Scrum', 'Kanban', 'RESTful APIs', 'Microservices', 'Design Patterns', 'OOP', 'SDLC', 'TDD'],
 ]
 

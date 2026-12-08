@@ -64,110 +64,192 @@
   z-index: 2;
 }
 
-/* Featured pair shares its hairlines with the grid below it. */
-.projects__featured {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--hair);
-  border-left: 1px solid var(--hair);
-  margin-bottom: var(--s12);
-}
-
-/* With an odd number of featured projects the last row would be half empty,
-   and because the grid's frame is drawn from each card's own right and bottom
-   borders, the gap reads as a broken box rather than white space. Letting the
-   last card span the row closes it. */
-.projects__featured > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.projects__other-head {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  margin-bottom: var(--s4);
-}
-
-/* Each domain group is its own framed table; give them room to breathe apart. */
-.projects__group + .projects__group {
-  margin-top: var(--s10);
-}
-
-.projects__other-title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.projects__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hair);
-  border-left: 1px solid var(--hair);
+/* ── Filter tabs ── */
+.projects__filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--hair);
   margin-bottom: var(--s8);
 }
 
-.project-card {
+.projects__filter {
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+.projects__filter + .projects__filter { border-left: 1px solid var(--hair); }
+.projects__filter:hover { color: var(--text-primary); }
+
+.projects__filter.is-active {
+  background: rgba(137, 87, 229, 0.22);
+  color: var(--text-primary);
+}
+
+/* ── Case study: the one big card ── */
+.case-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border: 1px solid var(--hair);
+  background: rgba(13, 17, 23, 0.7);
+  margin-bottom: var(--s6);
+}
+
+/* Without a picture (production build, image not added yet) the body takes
+   the whole card. */
+.case-card:not(:has(.case-card__media)) { grid-template-columns: 1fr; }
+
+.case-card__media {
+  min-height: 320px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--hair);
+}
+
+.case-card__body {
   display: flex;
   flex-direction: column;
-  gap: var(--s3);
-  border-right: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  border-radius: var(--radius);
-  padding: var(--s6);
-  /* No lift, no shadow: the state change is the surface and the border,
-     which also keeps the row from shifting under the cursor. */
-  transition: background var(--dur-base) var(--ease), var(--reveal-transition);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card:hover {
-  background: rgba(137, 87, 229, 0.06);
-}
-
-.project-card--featured {
+  gap: var(--s4);
   padding: var(--s8);
 }
 
+.case-card__top,
 .project-card__top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--s3);
 }
 
-.project-card__index {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--accent-cyan);
-  flex-shrink: 0;
+.case-card__name {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text-primary);
 }
 
-.project-card__arrow {
-  font-size: 0.85rem;
+.case-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin: 0;
+}
+
+.case-card__fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.case-card__fact dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  flex-shrink: 0;
-  transition: color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+  max-width: 62ch;
 }
 
-.project-card:hover .project-card__arrow {
+.case-card__fact dd.is-result { color: var(--text-primary); }
+
+/* ── Project cards ── */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s6);
+  margin-bottom: var(--s12);
+}
+
+/* An odd card out spans the row instead of leaving half of it empty. */
+.projects__grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.project-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  border: 1px solid var(--hair-dim);
+  background: rgba(13, 17, 23, 0.7);
+  transition: border-color var(--dur-base) var(--ease), var(--reveal-transition);
+}
+
+.project-card:hover { border-color: var(--hair); }
+.project-card:not(:has(.project-card__media)) { grid-template-columns: 1fr; }
+
+.project-card__media {
+  min-height: 180px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--hair-dim);
+}
+
+.case-card__media img,
+.project-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s6);
+}
+
+.project-card__group { color: var(--text-secondary); }
+.project-card__group--ai { color: #b9a2f5; }
+.project-card__group--fullstack,
+.project-card__group--frontend { color: var(--accent-cyan); }
+
+.project-card__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.project-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s6);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent-cyan);
-  transform: translate(2px, -2px);
+  transition: color var(--dur-base) var(--ease);
 }
 
-/* Cards without a public repo aren't clickable, so drop the link affordance */
-.project-card--static {
-  cursor: default;
-}
+.project-link:hover { color: var(--text-primary); }
 
-/* Status badge that replaces the external-link arrow on client work */
+/* Status badge */
 .project-card__badge {
   display: inline-flex;
   align-items: center;
@@ -177,11 +259,9 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.2rem 0.45rem;
-  border-radius: var(--radius);
   color: var(--accent-cyan);
   border: 1px solid rgba(62, 204, 193, 0.3);
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .project-card__badge::before {
@@ -204,9 +284,7 @@
   border-color: var(--hair);
 }
 
-.project-card__badge--wip::before {
-  border: 1px solid var(--text-secondary);
-}
+.project-card__badge--wip::before { border: 1px solid var(--text-secondary); }
 
 /* Live: a hosted site anyone can open right now. Green, solid and lit. */
 .project-card__badge--live {
@@ -219,95 +297,89 @@
   box-shadow: 0 0 6px #56d364;
 }
 
-.project-card__name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-  line-height: 1.35;
-  transition: color var(--dur-base) var(--ease);
-}
-
-.project-card:hover .project-card__name {
-  color: var(--accent-cyan);
-}
-
-.project-card--featured .project-card__name {
-  font-size: 1.2rem;
-}
-
-.project-card__desc {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  flex: 1;
-  max-width: 62ch;
-}
-
-.project-card__footer {
+/* ── Screenshot placeholder (dev only, see Projects.jsx) ── */
+.project-media--pending {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: center;
   gap: var(--s2);
-  flex-wrap: wrap;
-  padding-top: var(--s3);
+  padding: var(--s4);
+  border: 1px dashed rgba(62, 204, 193, 0.45);
+  background: repeating-linear-gradient(45deg, rgba(62, 204, 193, 0.04) 0 1px, transparent 1px 8px), var(--bg-card);
+}
+
+.project-media__hint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.project-media__path {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #b9a2f5;
+  overflow-wrap: anywhere;
+}
+
+/* ── More on GitHub ── */
+.projects__more {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  padding-top: var(--s6);
   border-top: 1px solid var(--hair-dim);
 }
 
-.project-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1);
-}
-
-.project-card__lang {
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.projects__more-text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  white-space: nowrap;
 }
 
-.lang-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-}
-
-.projects__github-cta {
-  display: flex;
-  justify-content: flex-start;
+.projects__more-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
-  .project-card__arrow,
-  .project-card__name { transition: none; }
-
-  .project-card:hover .project-card__arrow { transform: none; }
+  .projects__filter,
+  .project-link { transition: none; }
 }
 
 @media (max-width: 900px) {
-  .projects__featured { grid-template-columns: 1fr; }
-  .projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-card { grid-template-columns: 1fr; }
+  .case-card__media { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .projects__grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
   .section.projects { padding-top: 5rem; }
-  .projects__grid { grid-template-columns: 1fr; }
 
-  .project-card { padding: var(--s4); }
-  /* Featured cards drop their extra padding at phone width */
-  .project-card--featured { padding: var(--s4); }
+  .case-card__body { padding: var(--s4); }
 
-  .projects__github-cta { justify-content: stretch; }
-  .projects__github-cta .btn-ghost { width: 100%; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-card__media { border-right: 0; border-bottom: 1px solid var(--hair-dim); }
+  .project-card__body { padding: var(--s4); }
+
+  .projects__filters { display: flex; }
+  .projects__filter { flex: 1; padding: 0 var(--s2); }
+
+  .projects__more { flex-direction: column; align-items: stretch; }
+  .projects__more .btn-ghost { width: 100%; }
 
   /* Decorative side code drifts off-canvas on small screens — hide it so it
      can't sit faintly behind the cards */
   .code-bg { display: none; }
+}
+
+/* Grupos por domínio (scroll único, sem abas de filtro) */
+.projects__group + .projects__group {
+  margin-top: var(--s12);
+}
+.projects__group-title {
+  margin: 0 0 var(--s6);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
 }

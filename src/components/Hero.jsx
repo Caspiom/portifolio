@@ -12,8 +12,8 @@ export default function Hero() {
   const glowRightRef = useRef(null)
 
   // Monospace, so the swapping glyphs can't reflow anything around them —
-  // which is why the effect stays off the display-scale role below.
-  const greetingDecoded = useScrambleText(tx.greeting, { delay: 100, duration: 700 })
+  // which is why the effect stays off the display-scale name below.
+  const roleDecoded = useScrambleText(tx.role, { delay: 100, duration: 700 })
 
   useEffect(() => {
     // Skip parallax on touch/small screens and when the user prefers reduced
@@ -72,16 +72,14 @@ export default function Hero() {
             {tx.status}
           </span>
           <span className="rule" />
-          {/* Decorative greeting; the matrix rain behind it is the same script. */}
-          <span className="hero__ja" aria-hidden="true">ようこそ</span>
         </div>
 
-        <p className="hero__greeting hero__anim hero__anim--3">{greetingDecoded}</p>
-
-        {/* The role carries the display scale, the way the reference does.
-            The name still leads the page, from the corner block above. */}
-        <p className="hero__student hero__anim hero__anim--4">{tx.student}</p>
-        <h1 className="hero__role hero__anim hero__anim--5">{tx.roleBig}</h1>
+        {/* The name carries the display scale: it is the page's h1, so it is
+            what recruiters and search engines read first. */}
+        <h1 className="hero__name hero__anim hero__anim--4">Lucas Gaspari</h1>
+        <p className="hero__role hero__anim hero__anim--5">
+          {roleDecoded} <span className="hero__role-place">· {tx.based}</span>
+        </p>
 
         <div className="hero__divider hero__anim hero__anim--5" />
 
@@ -124,6 +122,16 @@ export default function Hero() {
             </div>
           </div>
         </div>
+
+        {/* Three facts a recruiter can check against the sections below. */}
+        <ul className="hero__proof hero__anim hero__anim--7">
+          {tx.proof.map((item) => (
+            <li key={item.label} className="hero__proof-item">
+              <span className="hud hud--accent">{item.label}</span>
+              <span className="hero__proof-text">{item.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

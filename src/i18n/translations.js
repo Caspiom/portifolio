@@ -5,16 +5,19 @@ export const t = {
       github: 'GitHub',
     },
     hero: {
-      greeting: '// Salvador, BA',
-      roleBig: 'Software Engineer',
-      student: 'Full-Stack · graduating in Software Engineering, Dec 2026',
-      bio: 'I build and maintain full-stack applications and APIs in production, with a focus on systems integration, reliability and backend work. I work with <strong>Java, Python and Rust</strong>, across <strong>AWS and Azure</strong>, and I bring the same engineering rigor to AI: <strong>RAG, agents and evaluation</strong>. Graduating in Software Engineering at <strong>UCSAL</strong>.',
+      role: 'Full-Stack Software Engineer',
+      bio: 'I build APIs and applications that run in production, focused on systems integration and on AI engineering backed by evaluation. I work with <strong>Java, Python and Rust</strong>, on <strong>AWS and Azure</strong>.',
       viewProjects: 'See my work',
       getInTouch: 'Get in touch',
       scroll: 'scroll',
       status: 'Open to opportunities',
       based: 'Salvador, BA',
       socials: 'Elsewhere',
+      proof: [
+        { label: 'In production', text: 'Rust API + Power BI Embedded, real client' },
+        { label: 'Current', text: 'Mid-level Full-Stack at Ninot Media, international team' },
+        { label: 'Education', text: 'B.Sc. Software Engineering, UCSAL 2026' },
+      ],
     },
     about: {
       label: 'about',
@@ -101,88 +104,54 @@ export const t = {
     },
     projects: {
       label: 'projects',
-      title: 'Things I\'ve built',
-      otherTitle: 'other stuff',
-      githubCta: 'All my repos on GitHub →',
-      prodBadge: 'Production · Real client',
-      wipBadge: 'In development',
-      liveBadge: 'Live',
-      groups: {
-        ai: 'AI / LLM Engineering',
-        fullstack: 'Full-stack & Production',
-        frontend: 'Front-end',
-        systems: 'Systems & experiments',
-      },
-      items: [
-        {
-          name: 'Power BI Embedded Reports (Rust API)',
-          description: 'A Rust (Axum) API that integrates Power BI Embedded using app-owns-data, authenticating through an Entra ID app registration to deliver reports to end users right inside the application. In production, serving a real client.',
+      title: 'Featured work',
+      filters: { all: 'All', ai: 'AI', fullstack: 'Full-stack', frontend: 'Websites' },
+      groups: { ai: 'AI / LLM', fullstack: 'Full-stack', frontend: 'Website' },
+      badges: { prod: 'Production · Real client', live: 'Live', wip: 'In development' },
+      caseTag: 'Case study',
+      caseLabels: { problem: 'Problem', solution: 'What I built', result: 'Result' },
+      links: { code: 'Code', live: 'Live site' },
+      imagePending: 'Screenshot pending',
+      moreLead: '9 more projects on GitHub:',
+      moreText: 'TJBA 2025 hackathon, microservices with Eureka, a neural network from scratch, PacmanIA, a Rust CLI and other experiments.',
+      githubCta: 'See all on GitHub',
+      items: {
+        powerbi: {
+          name: 'Power BI reports inside the application',
+          problem: 'The client needed to show Power BI reports to end users inside their own system, without giving each of them a Microsoft account.',
+          solution: 'A Rust (Axum) API using the app-owns-data model, authenticated through an Entra ID app registration, that issues the tokens and delivers the reports in the application.',
+          // TODO: add a measurable result (users served, reports, hours saved).
+          result: 'In production, serving a real client.',
         },
-        {
-          name: 'Hybrid RAG with Citations & Eval',
-          description: 'A hybrid retrieval system (BM25 + dense via RRF) that answers extractively and verifies every citation, paired with a from-scratch evaluation suite. Built to be measured, not just demoed. Results, including the negative ones, are documented honestly.',
+        'rag-citations': {
+          name: 'Hybrid RAG with citations and evaluation',
+          summary: 'Answers extractively and verifies every citation. Hybrid retrieval (BM25 + dense via RRF) and a from-scratch evaluation suite, negative results documented.',
         },
-        {
-          name: 'AI Agent with Tool-Use (MCP)',
-          description: 'A ReAct agent with tool-use over the Model Context Protocol: transient-only retries, a hard cost cap and JSONL tracing. The policy is enforced by rules, and interop is proven against the official MCP SDK.',
+        'mcp-agent': {
+          name: 'AI agent with tool-use (MCP)',
+          summary: 'A ReAct agent with tool-use over the Model Context Protocol: transient-only retries, a hard cost cap and JSONL tracing. Interop tested against the official SDK.',
         },
-        {
-          name: 'Multi-tenant RAG with ACL Security',
-          description: 'Retrieval-augmented generation with security trimming by ACL applied before ranking (default-deny), a pgvector retriever enforcing both WHERE filters and row-level security, and an isolation eval written against a hand-made oracle.',
+        'rag-acl': {
+          name: 'Multi-tenant RAG with ACL security',
+          summary: 'ACL security trimming before ranking (default-deny), pgvector with WHERE filters and row-level security, and an isolation eval against a hand-made oracle.',
         },
-        {
+        bookferry: {
           name: 'Bookferry',
-          description: 'A local-first book and comic reader with real-time sync between PC and Android. Rust + Tauri core, Kotlin on Android, SQLite for storage, and self-hostable. Live demo and docs online.',
+          summary: 'A local-first book and comic reader with real-time sync between PC and Android. Rust + Tauri, Kotlin and SQLite, self-hostable.',
         },
-        {
+        achadinhos: {
           name: 'AchadinhosBr',
-          description: 'Full-stack deals aggregator. The Python backend scrapes 12 stores with Playwright, classifies and de-duplicates the results, rewrites them as affiliate links and publishes to Telegram, Discord and X on a schedule. A FastAPI service serves the same catalogue to the Next.js site, with search, filters and pagination, all orchestrated with Docker Compose.',
+          summary: 'Deals aggregator: scrapes 12 stores with Playwright, de-duplicates and posts to Telegram, Discord and X. FastAPI service and Next.js site, all on Docker Compose.',
         },
-        {
+        otica: {
           name: 'Ótica Pague Menos',
-          description: 'Storefront for an optical retailer, built with React, Vite and Tailwind: a responsive catalogue, product pages and a clean, fast interface.',
+          summary: 'Storefront for an optical retailer: responsive catalogue and product pages, built with React, Vite and Tailwind.',
         },
-        {
+        grafica: {
           name: 'Gráfica Design Artes',
-          description: 'Website for a print and design studio, built with React and Vite: product showcase and lead capture, focused on performance and clarity.',
+          summary: 'Website for a print and design studio: product showcase and lead capture, built with React and Vite.',
         },
-        {
-          name: 'HACKATHON-TJBA-2025',
-          description: 'Full-stack solution built for the TJBA 2025 hackathon, serving the Tribunal de Justiça da Bahia: Java and Spring Boot on the backend, React on the frontend.',
-        },
-        {
-          name: 'Microservices with Eureka (Spring Boot)',
-          description: 'Microservices architecture using Netflix Eureka for service discovery and Spring Boot, with independent services registering and finding each other at runtime.',
-        },
-        {
-          name: 'Neural Network From Scratch',
-          description: 'A neural network built from the ground up in Python, no ML frameworks, just math and code to understand how deep learning actually works.',
-        },
-        {
-          name: 'PacmanIA',
-          description: 'An intelligent agent that plays Pac-Man using AI pathfinding algorithms, built entirely in Python.',
-        },
-        {
-          name: 'TodoList CLI (Rust)',
-          description: 'A simple but solid command-line to-do list manager written in Rust. Fast, minimal, and memory-safe.',
-        },
-        {
-          name: 'Google Workspace User Filter',
-          description: 'CLI tool for analyzing and filtering Google Workspace users. Handy for IT admins managing large orgs.',
-        },
-        {
-          name: 'DiscordBotAi',
-          description: 'A Discord bot with an AI personality, built in Python. Responds to messages with generated content.',
-        },
-        {
-          name: 'PDF to CSV',
-          description: 'A Python utility to extract and convert data from PDF files into structured CSV format.',
-        },
-        {
-          name: 'flappyfox',
-          description: 'A Flappy Bird clone written in Rust. A fun little systems programming exercise with game loop logic.',
-        },
-      ],
+      },
     },
     contact: {
       label: 'contact',
@@ -219,16 +188,19 @@ export const t = {
       github: 'GitHub',
     },
     hero: {
-      greeting: '// Salvador, BA',
-      roleBig: 'Engenheiro de Software',
-      student: 'Full-Stack · formando em Engenharia de Software (dez/2026)',
-      bio: 'Construo e mantenho aplicações full-stack e APIs em produção, com foco em integração de sistemas, confiabilidade e backend. Trabalho com <strong>Java, Python e Rust</strong>, em ambientes <strong>AWS e Azure</strong>, e levo o mesmo rigor de engenharia para IA: <strong>RAG, agentes e avaliação (evals)</strong>. Formando em Engenharia de Software na <strong>UCSAL</strong>.',
+      role: 'Engenheiro de Software Full-Stack',
+      bio: 'Construo APIs e aplicações em produção, com foco em integração de sistemas e em engenharia de IA medida com avaliação. Trabalho com <strong>Java, Python e Rust</strong>, na <strong>AWS e Azure</strong>.',
       viewProjects: 'Ver meus projetos',
       getInTouch: 'Entrar em contato',
       scroll: 'rolar',
       status: 'Aberto a oportunidades',
       based: 'Salvador, BA',
       socials: 'Em outros lugares',
+      proof: [
+        { label: 'Em produção', text: 'API em Rust + Power BI Embedded, cliente real' },
+        { label: 'Atual', text: 'Full-Stack Pleno na Ninot Media, time internacional' },
+        { label: 'Formação', text: 'Bacharel em Engenharia de Software, UCSAL 2026' },
+      ],
     },
     about: {
       label: 'sobre',
@@ -315,88 +287,54 @@ export const t = {
     },
     projects: {
       label: 'projetos',
-      title: 'O que construí',
-      otherTitle: 'outras coisas',
-      githubCta: 'Todos os repositórios no GitHub →',
-      prodBadge: 'Produção · Cliente real',
-      wipBadge: 'Em desenvolvimento',
-      liveBadge: 'Ao vivo',
-      groups: {
-        ai: 'Engenharia de IA / LLM',
-        fullstack: 'Full-stack & Produção',
-        frontend: 'Front-end',
-        systems: 'Sistemas & experimentos',
-      },
-      items: [
-        {
-          name: 'Relatórios Power BI Embedded (API em Rust)',
-          description: 'API em Rust (Axum) que integra o Power BI Embedded no modelo app-owns-data, com autenticação via registro de app no Entra ID, entregando relatórios a usuários finais direto na aplicação. Em produção, atendendo cliente real.',
+      title: 'Projetos em destaque',
+      filters: { all: 'Todos', ai: 'IA', fullstack: 'Full-stack', frontend: 'Sites' },
+      groups: { ai: 'IA / LLM', fullstack: 'Full-stack', frontend: 'Site' },
+      badges: { prod: 'Produção · Cliente real', live: 'Ao vivo', wip: 'Em desenvolvimento' },
+      caseTag: 'Estudo de caso',
+      caseLabels: { problem: 'Problema', solution: 'O que fiz', result: 'Resultado' },
+      links: { code: 'Código', live: 'Site ao vivo' },
+      imagePending: 'Print pendente',
+      moreLead: 'Mais 9 projetos no GitHub:',
+      moreText: 'hackathon do TJBA 2025, microsserviços com Eureka, rede neural do zero, PacmanIA, uma CLI em Rust e outros experimentos.',
+      githubCta: 'Ver todos no GitHub',
+      items: {
+        powerbi: {
+          name: 'Relatórios Power BI dentro da aplicação',
+          problem: 'O cliente precisava mostrar relatórios do Power BI aos usuários finais dentro do próprio sistema, sem dar a cada um uma conta Microsoft.',
+          solution: 'API em Rust (Axum) no modelo app-owns-data, autenticada por registro de app no Entra ID, que gera os tokens e entrega os relatórios na aplicação.',
+          // TODO: acrescentar um resultado medido (usuários atendidos, relatórios, horas economizadas).
+          result: 'Em produção, atendendo cliente real.',
         },
-        {
-          name: 'RAG Híbrido com Citações e Avaliação',
-          description: 'Sistema de recuperação híbrido (BM25 + denso via RRF) que responde de forma extrativa e verifica cada citação, acompanhado de uma suíte de avaliação feita do zero. Construído para ser medido, não só demonstrado. Os resultados, inclusive os negativos, estão documentados com honestidade.',
+        'rag-citations': {
+          name: 'RAG híbrido com citações e avaliação',
+          summary: 'Responde de forma extrativa e verifica cada citação. Busca híbrida (BM25 + denso via RRF) e suíte de avaliação própria, com os resultados negativos documentados.',
         },
-        {
-          name: 'Agente de IA com Tool-Use (MCP)',
-          description: 'Agente ReAct com tool-use via Model Context Protocol: retry só em falhas transitórias, teto de custo duro e tracing em JSONL. A política é aplicada por regras, e a interoperabilidade é comprovada contra o SDK oficial do MCP.',
+        'mcp-agent': {
+          name: 'Agente de IA com tool-use (MCP)',
+          summary: 'Agente ReAct com tool-use via Model Context Protocol: retry só em falhas transitórias, teto de custo e tracing em JSONL. Interoperabilidade testada contra o SDK oficial.',
         },
-        {
-          name: 'RAG Multi-tenant com Segurança por ACL',
-          description: 'Geração aumentada por recuperação com security trimming por ACL aplicado antes do ranking (default-deny), retriever em pgvector com filtro WHERE + row-level security, e um eval de isolamento escrito contra um gabarito feito à mão.',
+        'rag-acl': {
+          name: 'RAG multi-tenant com segurança por ACL',
+          summary: 'Security trimming por ACL antes do ranking (default-deny), pgvector com filtro WHERE e row-level security, e um eval de isolamento contra gabarito feito à mão.',
         },
-        {
+        bookferry: {
           name: 'Bookferry',
-          description: 'Leitor de livros e quadrinhos local-first com sincronização em tempo real entre PC e Android. Núcleo em Rust + Tauri, Kotlin no Android, SQLite para armazenamento e self-hostable. Demo e documentação no ar.',
+          summary: 'Leitor de livros e quadrinhos local-first, com sincronização em tempo real entre PC e Android. Rust + Tauri, Kotlin e SQLite, self-hostable.',
         },
-        {
+        achadinhos: {
           name: 'AchadinhosBr',
-          description: 'Agregador de promoções full-stack. O backend em Python raspa 12 lojas com Playwright, classifica, remove duplicatas, converte em links de afiliado e publica no Telegram, Discord e X em intervalos agendados. Uma API FastAPI serve o mesmo catálogo para o site em Next.js, com busca, filtros e paginação, tudo orquestrado com Docker Compose.',
+          summary: 'Agregador de promoções: raspa 12 lojas com Playwright, remove duplicatas e publica no Telegram, Discord e X. API FastAPI e site em Next.js, tudo em Docker Compose.',
         },
-        {
+        otica: {
           name: 'Ótica Pague Menos',
-          description: 'Vitrine online para uma ótica, feita com React, Vite e Tailwind: catálogo responsivo, páginas de produto e uma interface limpa e rápida.',
+          summary: 'Vitrine online de uma ótica: catálogo responsivo e páginas de produto, feita com React, Vite e Tailwind.',
         },
-        {
+        grafica: {
           name: 'Gráfica Design Artes',
-          description: 'Site para uma gráfica e estúdio de design, feito com React e Vite: vitrine de produtos e captação de contato, com foco em performance e clareza.',
+          summary: 'Site de uma gráfica e estúdio de design: vitrine de produtos e captação de contato, feito com React e Vite.',
         },
-        {
-          name: 'HACKATHON-TJBA-2025',
-          description: 'Solução full-stack desenvolvida no hackathon do TJBA 2025 para o Tribunal de Justiça da Bahia: backend em Java com Spring Boot e frontend em React.',
-        },
-        {
-          name: 'Microsserviços com Eureka (Spring Boot)',
-          description: 'Arquitetura de microsserviços usando Netflix Eureka para descoberta de serviços e Spring Boot, com serviços independentes se registrando e se encontrando em tempo de execução.',
-        },
-        {
-          name: 'Neural Network From Scratch',
-          description: 'Uma rede neural feita do zero em Python, sem frameworks de ML, só matemática e código para entender como o deep learning funciona por dentro.',
-        },
-        {
-          name: 'PacmanIA',
-          description: 'Um agente inteligente que joga Pac-Man usando algoritmos de pathfinding com IA, desenvolvido inteiramente em Python.',
-        },
-        {
-          name: 'TodoList CLI (Rust)',
-          description: 'Um gerenciador de tarefas por linha de comando simples e sólido escrito em Rust. Rápido, minimalista e com segurança de memória.',
-        },
-        {
-          name: 'Filtro de Usuários do Google Workspace',
-          description: 'Ferramenta CLI para análise e filtragem de usuários do Google Workspace. Útil para administradores de TI em grandes organizações.',
-        },
-        {
-          name: 'DiscordBotAi',
-          description: 'Um bot do Discord com personalidade de IA, desenvolvido em Python. Responde a mensagens com conteúdo gerado por IA.',
-        },
-        {
-          name: 'PDF para CSV',
-          description: 'Um utilitário Python para extrair e converter dados de arquivos PDF em formato CSV estruturado.',
-        },
-        {
-          name: 'flappyfox',
-          description: 'Um clone do Flappy Bird escrito em Rust. Um exercício divertido de programação de sistemas com lógica de game loop.',
-        },
-      ],
+      },
     },
     contact: {
       label: 'contato',
